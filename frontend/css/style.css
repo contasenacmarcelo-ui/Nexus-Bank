@@ -1,0 +1,313 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+:root {
+    /* Paleta de cores baseada na logo */
+    --bg-dark: #070a13; /* Fundo Navy super escuro */
+    --primary: #0077ff;  /* Azul elétrico da logo */
+    --secondary: #00e5ff; /* Aqua brilhante da logo */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border-glass: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Fonte profissional importada no HTML */
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- HEADER / NAVBAR --- */
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7, 10, 19, 0.8);
+    backdrop-filter: blur(10px); /* Efeito de desfoque profissional */
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+}
+
+/* Substituindo o texto feio pela Logo ou estilizando-o */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-login {
+    color: var(--text-main);
+    padding: 0.6rem 1.2rem;
+    border: 1px solid transparent;
+}
+
+.btn-login:hover {
+    border: 1px solid var(--secondary);
+    border-radius: 50px;
+}
+
+.btn-signup {
+    background-color: var(--primary);
+    color: #fff;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.btn-signup:hover {
+    background-color: #0066dd;
+    box-shadow: 0 0 15px rgba(0, 119, 255, 0.4);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10rem 2rem 5rem 2rem;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    /* Efeito de Gradiente no Texto */
+    background: linear-gradient(135deg, #ffffff 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+}
+
+.cta-group {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #000; /* Texto preto no botão brilhante */
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-main);
+    padding: 1rem 2rem;
+    border: 1px solid var(--border-glass);
+    border-radius: 50px;
+}
+
+.btn-secondary:hover {
+    background: var(--glass);
+    border-color: var(--text-muted);
+}
+
+/* --- ELEMENTOS FLUTUANTES (UX Visual) --- */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.floating-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    padding: 2rem;
+    border-radius: 24px;
+    width: 350px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    animation: float 6s ease-in-out infinite; /* Animação de flutuação */
+}
+
+.floating-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.floating-card h2 {
+    font-size: 2.2rem;
+    margin-top: 0.5rem;
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- ESTILOS DE AUTENTICAÇÃO --- */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.login-container {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-glass);
+    padding: 3rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.login-box h2 {
+    margin: 1.5rem 0 0.5rem 0;
+    font-size: 1.8rem;
+}
+
+.login-box p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.input-group input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.auth-footer a {
+    color: var(--secondary);
+    font-weight: 600;
+}
+.voltar a {
+    display: flex;
+    padding: 3%;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    margin: 0;
+   
+}
+
+.voltar .title {
+    color: var(--primary);
+    font-size: 15px;
+    margin: 0;
+    
+}
+.title {
+    
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+.bi-arrow-left {
+    font-size: 1.5rem;
+    color: var(--primary);
+    vertical-align: middle;
+}   
