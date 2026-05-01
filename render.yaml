@@ -1,0 +1,23 @@
+# Nexus Bank - Render.com Configuration
+# Build Command: pip install -r requirements.txt
+# Start Command: gunicorn backend.app:app
+
+services:
+  - type: web
+    name: nexus-bank
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn backend.app:app --workers 4 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///nexusbank.db
+    autoDeploy: true
+    disk:
+      mountPath: /var/data
+      sizeGB: 1
