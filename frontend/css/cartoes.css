@@ -1,0 +1,446 @@
+/* --- CARTÕES.CSS - Página de Gerenciamento de Cartões --- */
+
+/* Cartão Giratório */
+.card-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.card-flip-container {
+    width: 380px;
+    height: 240px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card-flip-container.flipped .card-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+/* Frente do Cartão */
+.card-front {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-brand span {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+}
+
+.card-brand i {
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.card-chip {
+    width: 50px;
+    height: 38px;
+    background: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
+    border-radius: 6px;
+}
+
+.card-number {
+    font-size: 24px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 4px;
+}
+
+.card-details {
+    display: flex;
+    justify-content: space-between;
+}
+
+.card-holder span,
+.card-expires span {
+    display: block;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.card-holder p,
+.card-expires p {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+/* Verso do Cartão */
+.card-back {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border: 1px solid var(--border-glass);
+    transform: rotateY(180deg);
+}
+
+.card-magnetic-strip {
+    width: 100%;
+    height: 50px;
+    background: #2d2d2d;
+    margin-bottom: 20px;
+}
+
+.card-cvv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.card-cvv span {
+    font-size: 12px;
+    color: #666;
+}
+
+.card-cvv p {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+}
+
+.card-back-info p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+}
+
+.flip-hint {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 16px;
+}
+
+/* Ações do Cartão */
+.card-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.action-card-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 24px;
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: 0.3s;
+    min-width: 120px;
+}
+
+.action-card-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.action-card-btn i {
+    font-size: 24px;
+    color: var(--primary);
+}
+
+.action-card-btn span {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Seção de Limite */
+.limit-section {
+    margin-bottom: 32px;
+}
+
+.limit-card {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 32px;
+}
+
+.limit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.limit-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.limit-badge {
+    padding: 6px 16px;
+    background: linear-gradient(135deg, #d4af37 0%, #f4e4bc 100%);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.limit-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.limit-used span,
+.limit-available span {
+    font-size: 14px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.limit-used p {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.limit-available p {
+    font-size: 18px;
+    font-weight: 600;
+    color: #00b894;
+}
+
+.limit-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--border-glass);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.limit-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+.limit-slider label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.limit-slider label span {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.limit-slider input[type="range"] {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    background: var(--border-glass);
+    border-radius: 4px;
+    outline: none;
+}
+
+.limit-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 119, 255, 0.5);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Seção de Fatura */
+.invoice-section {
+    margin-bottom: 32px;
+}
+
+.invoice-card {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 32px;
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.invoice-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.invoice-date {
+    font-size: 14px;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.invoice-amount {
+    margin-bottom: 24px;
+}
+
+.invoice-amount span {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.invoice-amount p {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.invoice-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.invoice-actions .btn-primary,
+.invoice-actions .btn-secondary {
+    flex: 1;
+    text-align: center;
+    padding: 16px 32px;
+}
+
+/* Lista de Compras */
+.purchases-section {
+    margin-bottom: 32px;
+}
+
+.purchases-list {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.purchase-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-glass);
+    transition: 0.3s;
+}
+
+.purchase-item:last-child {
+    border-bottom: none;
+}
+
+.purchase-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.purchase-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(0, 119, 255, 0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.purchase-icon i {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.purchase-info {
+    flex: 1;
+}
+
+.purchase-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.purchase-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.purchase-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .card-flip-container {
+        width: 320px;
+        height: 200px;
+    }
+    
+    .card-actions {
+        gap: 12px;
+    }
+    
+    .action-card-btn {
+        padding: 16px;
+        min-width: 100px;
+    }
+    
+    .invoice-actions {
+        flex-direction: column;
+    }
+}
