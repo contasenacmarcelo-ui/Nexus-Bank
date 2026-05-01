@@ -525,4 +525,95 @@ header {
 .crypto-features li i {
     color: var(--secondary);
     font-size: 16px;
-}   
+}
+
+/* --- TOAST NOTIFICATIONS --- */
+.toast {
+    position: fixed;
+    top: 100px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+}
+
+.toast-erro {
+    border-color: #ff6b6b;
+    border-left: 4px solid #ff6b6b;
+}
+
+.toast-sucesso {
+    border-color: #00b894;
+    border-left: 4px solid #00b894;
+}
+
+.toast-info {
+    border-color: var(--primary);
+    border-left: 4px solid var(--primary);
+}
+
+.toast i:first-child {
+    font-size: 20px;
+}
+
+.toast-erro i:first-child {
+    color: #ff6b6b;
+}
+
+.toast-sucesso i:first-child {
+    color: #00b894;
+}
+
+.toast-info i:first-child {
+    color: var(--primary);
+}
+
+.toast span {
+    flex: 1;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.toast-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--text-muted);
+    transition: 0.3s;
+}
+
+.toast-close:hover {
+    color: var(--text-main);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* --- INPUT ERRO --- */
+.input-erro {
+    border-color: #ff6b6b !important;
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}

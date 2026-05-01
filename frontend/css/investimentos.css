@@ -24,23 +24,7 @@
     color: rgba(255, 255, 255, 0.8);
 }
 
-.toggle-balance {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-    border-radius: 50%;
-    transition: 0.3s;
-}
-
-.toggle-balance i {
-    font-size: 20px;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.toggle-balance:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
+/* toggle-balance is now consolidated in dashboard.css */
 
 .patrimonio-amount {
     font-size: 40px;

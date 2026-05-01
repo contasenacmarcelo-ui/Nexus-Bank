@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Bank | Admin Usuários</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            width: 260px;
+            background: rgba(7, 10, 19, 0.95);
+            border-right: 1px solid var(--border-glass);
+            position: fixed;
+            height: 100vh;
+        }
+        .admin-content {
+            margin-left: 260px;
+            padding: 32px;
+            width: 100%;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .busca-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--glass);
+            border: 1px solid var(--border-glass);
+            padding: 12px 16px;
+            border-radius: 12px;
+        }
+        .busca-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            outline: none;
+            width: 300px;
+        }
+        .filtros {
+            display: flex;
+            gap: 12px;
+        }
+        .filtro-btn {
+            padding: 10px 16px;
+            background: var(--glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .filtro-btn:hover, .filtro-btn.active {
+            border-color: var(--primary);
+            color: var(--secondary);
+        }
+        .usuarios-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .usuarios-table th, .usuarios-table td {
+            padding: 16px 24px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .usuarios-table th {
+            background: rgba(255, 255, 255, 0.02);
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .usuarios-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .acao-btns {
+            display: flex;
+            gap: 8px;
+        }
+        .acao-btn {
+            padding: 8px;
+            background: transparent;
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .acao-btn:hover {
+            border-color: var(--primary);
+            color: var(--secondary);
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-ativa {
+            background: rgba(0, 184, 148, 0.15);
+            color: #00b894;
+        }
+        .status-inativa {
+            background: rgba(255, 118, 117, 0.15);
+            color: #ff7675;
+        }
+        .status-pendente {
+            background: rgba(253, 203, 110, 0.15);
+            color: #fdcb6e;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Menu Lateral Admin -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo" style="padding: 32px 24px; border-bottom: 1px solid var(--border-glass);">
+                <h2 style="font-size: 22px; font-weight: 700;">NEXUS<span style="color: var(--primary);">BANK</span></h2>
+                <span style="font-size: 12px; color: var(--text-muted);">Admin Panel</span>
+            </div>
+            
+            <nav style="padding: 24px 16px; display: flex; flex-direction: column; gap: 8px;">
+                <a href="admin-dashboard.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; color: var(--text-muted); text-decoration: none;">
+                    <i class="bi bi-speedometer2" style="font-size: 20px;"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-usuarios.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(135deg, var(--primary) 0%, rgba(0, 119, 255, 0.3) 100%); color: var(--text-main); text-decoration: none;">
+                    <i class="bi bi-people" style="font-size: 20px;"></i>
+                    <span>Usuários</span>
+                </a>
+                <a href="#" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; color: var(--text-muted); text-decoration: none;">
+                    <i class="bi bi-receipt" style="font-size: 20px;"></i>
+                    <span>Transações</span>
+                </a>
+                <a href="#" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; color: var(--text-muted); text-decoration: none;">
+                    <i class="bi bi-gear" style="font-size: 20px;"></i>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+            
+            <div style="padding: 16px; border-top: 1px solid var(--border-glass);">
+                <a href="index.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; color: var(--text-muted); text-decoration: none;">
+                    <i class="bi bi-box-arrow-left" style="font-size: 20px;"></i>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="admin-content">
+            <header class="admin-header">
+                <div>
+                    <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px;">Gerenciar Usuários</h1>
+                    <p style="font-size: 15px; color: var(--text-muted);">Lista completa de usuários cadastrados</p>
+                </div>
+                <button class="btn-primary">
+                    <i class="bi bi-plus-circle"></i>
+                    Novo Usuário
+                </button>
+            </header>
+
+            <!-- Busca e Filtros -->
+            <div style="display: flex; justify-content: space-between; margin-bottom: 24px;">
+                <div class="busca-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Buscar por nome, CPF ou e-mail...">
+                </div>
+                <div class="filtros">
+                    <button class="filtro-btn active">Todos</button>
+                    <button class="filtro-btn">Ativos</button>
+                    <button class="filtro-btn">Inativos</button>
+                    <button class="filtro-btn">Pendentes</button>
+                </div>
+            </div>
+
+            <!-- Lista de Usuários -->
+            <table class="usuarios-table">
+                <thead>
+                    <tr>
+                        <th>Usuário</th>
+                        <th>CPF</th>
+                        <th>E-mail</th>
+                        <th>Conta</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">MS</div>
+                                <span>Marcelo Silva</span>
+                            </div>
+                        </td>
+                        <td>123.456.789-00</td>
+                        <td>marcelo@email.com</td>
+                        <td>#CONTA001</td>
+                        <td><span class="status-badge status-ativa">Ativa</span></td>
+                        <td>
+                            <div class="acao-btns">
+                                <button class="acao-btn"><i class="bi bi-pencil"></i></button>
+                                <button class="acao-btn"><i class="bi bi-three-dots"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">MS</div>
+                                <span>Maria Silva</span>
+                            </div>
+                        </td>
+                        <td>987.654.321-00</td>
+                        <td>maria@email.com</td>
+                        <td>#CONTA002</td>
+                        <td><span class="status-badge status-ativa">Ativa</span></td>
+                        <td>
+                            <div class="acao-btns">
+                                <button class="acao-btn"><i class="bi bi-pencil"></i></button>
+                                <button class="acao-btn"><i class="bi bi-three-dots"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">JP</div>
+                                <span>João Pedro</span>
+                            </div>
+                        </td>
+                        <td>456.789.123-00</td>
+                        <td>joao@email.com</td>
+                        <td>#CONTA003</td>
+                        <td><span class="status-badge status-pendente">Pendente</span></td>
+                        <td>
+                            <div class="acao-btns">
+                                <button class="acao-btn"><i class="bi bi-pencil"></i></button>
+                                <button class="acao-btn"><i class="bi bi-three-dots"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">CS</div>
+                                <span>Carlos Santos</span>
+                            </div>
+                        </td>
+                        <td>321.654.987-00</td>
+                        <td>carlos@email.com</td>
+                        <td>#CONTA004</td>
+                        <td><span class="status-badge status-inativa">Inativa</span></td>
+                        <td>
+                            <div class="acao-btns">
+                                <button class="acao-btn"><i class="bi bi-pencil"></i></button>
+                                <button class="acao-btn"><i class="bi bi-three-dots"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <div class="user-avatar">AC</div>
+                                <span>Ana Costa</span>
+                            </div>
+                        </td>
+                        <td>654.321.789-00</td>
+                        <td>ana@email.com</td>
+                        <td>#CONTA005</td>
+                        <td><span class="status-badge status-ativa">Ativa</span></td>
+                        <td>
+                            <div class="acao-btns">
+                                <button class="acao-btn"><i class="bi bi-pencil"></i></button>
+                                <button class="acao-btn"><i class="bi bi-three-dots"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Paginação -->
+            <div style="display: flex; justify-content: center; gap: 8px; margin-top: 24px;">
+                <button class="filtro-btn"><i class="bi bi-chevron-left"></i></button>
+                <button class="filtro-btn active">1</button>
+                <button class="filtro-btn">2</button>
+                <button class="filtro-btn">3</button>
+                <button class="filtro-btn">...</button>
+                <button class="filtro-btn">100</button>
+                <button class="filtro-btn"><i class="bi bi-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

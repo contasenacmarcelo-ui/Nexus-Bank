@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+s<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -19,7 +19,7 @@
             </ul>
             <div class="auth-buttons">
                 <a href="login.html" class="btn-login">Entrar</a>
-                <a href="#" class="btn-signup">Abrir Conta</a>
+<a href="cadastro.html" class="btn-signup">Abrir Conta</a>
             </div>
         </nav>
     </header>
@@ -84,48 +84,6 @@
         </div>
     </main>
 
-    <script src="js/script.js"></script>
-    <script>
-        // Máscara para CPF
-        document.getElementById('cpf').addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-            value = value.replace(/(\d{3})(\d)/, '$1.$2');
-            value = value.replace(/(\d{3})(\d)/, '$1.$2');
-            value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-            e.target.value = value;
-        });
-
-        // Máscara para Telefone
-        document.getElementById('telefone').addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-            if (value.length > 10) value = value.slice(0, 11);
-            if (value.length > 6) {
-                value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
-            } else if (value.length > 2) {
-                value = value.replace(/(\d{2})(\d{4})/, '($1) $2');
-            }
-            e.target.value = value;
-        });
-
-        // Validação do formulário
-        document.getElementById('cadastroForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const senha = document.getElementById('senha').value;
-            const confirmarSenha = document.getElementById('confirmarSenha').value;
-            
-            if (senha !== confirmarSenha) {
-                alert('As senhas não conferem!');
-                return;
-            }
-            
-            if (senha.length < 8) {
-                alert('A senha deve ter pelo menos 8 caracteres!');
-                return;
-            }
-            
-            alert('Conta criada com sucesso! Bem-vindo ao Nexus Bank.');
-        });
-    </script>
+<script src="js/script.js"></script>
 </body>
 </html>
