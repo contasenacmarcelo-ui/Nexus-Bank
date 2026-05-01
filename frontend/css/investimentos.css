@@ -1,0 +1,456 @@
+/* --- INVESTIMENTOS.CSS - Página de Investimentos Nexus Bank --- */
+
+/* Seção de Patrimônio */
+.patrimonio-section {
+    margin-bottom: 32px;
+}
+
+.patrimonio-card {
+    background: linear-gradient(135deg, #00b894 0%, #0052cc 100%);
+    padding: 32px;
+    border-radius: 24px;
+    max-width: 500px;
+}
+
+.patrimonio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.patrimonio-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.toggle-balance {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle-balance i {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.toggle-balance:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.patrimonio-amount {
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 24px;
+}
+
+.patrimonio-amount.hidden {
+    filter: blur(8px);
+    user-select: none;
+}
+
+.patrimonio-info {
+    display: flex;
+    gap: 32px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.info-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+}
+
+.info-value.positive {
+    color: #55efc4;
+}
+
+/* Simulador */
+.simulador-section {
+    margin-bottom: 32px;
+}
+
+.simulador-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+.simulador-card {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    padding: 32px;
+    border-radius: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-end;
+}
+
+.simulador-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.simulador-input label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.input-wrapper .currency,
+.input-wrapper .suffix {
+    padding: 12px 16px;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.input-wrapper input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 16px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+}
+
+.simular-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 12px;
+    color: #000;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.simular-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 119, 255, 0.3);
+}
+
+.simular-btn i {
+    font-size: 18px;
+}
+
+.simulador-result {
+    width: 100%;
+    margin-top: 16px;
+    padding: 24px;
+    background: rgba(0, 184, 148, 0.1);
+    border: 1px solid rgba(0, 184, 148, 0.3);
+    border-radius: 16px;
+}
+
+.result-header {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.result-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.result-detail {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.result-detail .positive {
+    color: #00b894;
+    font-weight: 600;
+}
+
+/* Oportunidades */
+.oportunidades-section {
+    margin-bottom: 32px;
+}
+
+.oportunidades-section .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.oportunidades-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0, 119, 255, 0.15);
+    color: var(--secondary);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.oportunidades-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.oportunidade-card {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    padding: 24px;
+    border-radius: 20px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.oportunidade-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px rgba(0, 119, 255, 0.15);
+}
+
+.card-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(0, 119, 255, 0.15);
+    color: var(--secondary);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    width: fit-content;
+}
+
+.card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.card-icon i {
+    font-size: 24px;
+    color: white;
+}
+
+.card-icon.cdb {
+    background: linear-gradient(135deg, #00b894 0%, #55efc4 100%);
+}
+
+.card-icon.acoes {
+    background: linear-gradient(135deg, #fdcb6e 0%, #ffeaa7 100%);
+}
+
+.card-icon.tesouro {
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+}
+
+.card-icon.fundo {
+    background: linear-gradient(135deg, #e17055 0%, #fab1a0 100%);
+}
+
+.oportunidade-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.oportunidade-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.detail-item span:first-child {
+    color: var(--text-muted);
+}
+
+.detail-item span:last-child {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.invest-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: transparent;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.invest-btn:hover {
+    background: var(--primary);
+    color: #000;
+}
+
+.invest-btn i {
+    font-size: 18px;
+}
+
+/* Gráfico */
+.grafico-section {
+    margin-bottom: 32px;
+}
+
+.grafico-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+.grafico-card {
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    padding: 32px;
+    border-radius: 24px;
+}
+
+.grafico-placeholder {
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+}
+
+.grafico-bars {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 12px;
+}
+
+.bar {
+    flex: 1;
+    background: linear-gradient(180deg, var(--primary) 0%, rgba(0, 119, 255, 0.3) 100%);
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    min-height: 30px;
+    transition: 0.3s;
+}
+
+.bar:hover {
+    background: linear-gradient(180deg, var(--secondary) 0%, rgba(0, 229, 255, 0.3) 100%);
+}
+
+.bar.active {
+    background: linear-gradient(180deg, #00b894 0%, rgba(0, 184, 148, 0.3) 100%);
+}
+
+.bar-value {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.grafico-labels {
+    display: flex;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-glass);
+}
+
+.grafico-labels span {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Responsivo */
+@media (max-width: 1400px) {
+    .oportunidades-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .oportunidades-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .simulador-card {
+        flex-direction: column;
+    }
+    
+    .patrimonio-info {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
